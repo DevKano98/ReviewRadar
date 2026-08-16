@@ -134,6 +134,7 @@ export default function ResultPage() {
                         'We combined the ML review screen with the saved product record to produce this verdict.'
                       }
                       trustScore={mlStats?.trust_score ?? product.trust_score ?? 0}
+                      totalReviews={(mlStats?.fake_count ?? product.fake_count ?? 0) + (mlStats?.real_count ?? product.real_count ?? 0)}
                     />
                   </div>
                 </div>

@@ -49,7 +49,13 @@ export default function ProductLibraryCard({ product, onOpen }) {
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-[20px] border border-[var(--line)] bg-white px-3 py-3">
           <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--ink-soft)]">Trust</p>
-          <p className="mt-1 text-xl font-semibold text-[var(--ink)]">{Math.round(product.trust_score || 0)}%</p>
+          <p className="mt-1 text-xl font-semibold text-[var(--ink)]">
+            {(product.total_reviews ?? 0) < 5 ? (
+              <span className="text-amber-600 font-medium" title="Not enough reviews for reliable Trust Score">—</span>
+            ) : (
+              `${Math.round(product.trust_score || 0)}%`
+            )}
+          </p>
         </div>
         <div className="rounded-[20px] border border-[var(--line)] bg-white px-3 py-3">
           <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--ink-soft)]">Reviews</p>
