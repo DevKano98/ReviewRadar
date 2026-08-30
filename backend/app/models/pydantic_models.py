@@ -43,3 +43,20 @@ class ProductOut(BaseModel):
     verdict: str
     gemini_summary: Optional[dict] = None
     reviews: list[ReviewOut]
+
+
+class ReportRequest(BaseModel):
+    review_id: Optional[str] = None
+    original_text: str
+    ml_prediction: bool
+    user_correction: bool
+
+
+class ReportOut(BaseModel):
+    id: str
+    review_id: Optional[str] = None
+    original_text: str
+    ml_prediction: bool
+    user_correction: bool
+    reported_at: Optional[str] = None
+    created_at: Optional[str] = None

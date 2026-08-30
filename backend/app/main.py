@@ -4,7 +4,7 @@ ReviewRadar FastAPI Application
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routes import scrape_routes, product_routes, analyze_routes
+from app.routes import scrape_routes, product_routes, analyze_routes, report_routes
 import cloudinary
 from app.config import settings
 
@@ -34,6 +34,8 @@ app.add_middleware(
 app.include_router(scrape_routes.router)
 app.include_router(product_routes.router)
 app.include_router(analyze_routes.router)
+app.include_router(report_routes.router)
+
 
 
 @app.on_event("startup")

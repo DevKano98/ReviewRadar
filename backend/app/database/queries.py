@@ -282,3 +282,41 @@ def list_products(limit: int = 48) -> list[dict]:
                 (limit,),
             )
             return cur.fetchall()
+
+
+def save_reported_review(
+    original_text: str,
+    ml_prediction: bool,
+    user_correction: bool,
+    review_id: Optional[str] = None
+) -> dict:
+    """
+    Store a user-reported review misclassification report in DB.
+
+    Args:
+        original_text: Text of the review reported
+        ml_prediction: Boolean prediction from ML model
+        user_correction: Boolean correction proposed by user
+        review_id: Optional UUID string of existing review
+
+    Returns:
+        The inserted report row as dict
+    """
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                INSERT INTO reported_reviews (
+                    review_id, original_text, ml_prediction, user_correction
+                )
+                VALUES (%s, %s, %s, %s)
+                RETURNING *
+            """, (
+                review_id,
+                original_text,
+                ml_prediction,
+                user_correction
+            ))
+            new_row = cur.fetchone()
+            conn.commit()
+            return new_row
+
