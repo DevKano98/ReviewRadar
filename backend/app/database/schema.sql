@@ -46,3 +46,15 @@ CREATE INDEX IF NOT EXISTS idx_products_cache_key ON products(cache_key);
 CREATE INDEX IF NOT EXISTS idx_reviews_product_id ON reviews(product_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_is_fake    ON reviews(is_fake);
 CREATE INDEX IF NOT EXISTS idx_searches_created   ON searches(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS reported_reviews (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  review_id       UUID REFERENCES reviews(id) ON DELETE SET NULL,
+  original_text   TEXT NOT NULL,
+  ml_prediction   BOOLEAN NOT NULL,
+  user_correction BOOLEAN NOT NULL,
+  reported_at     TIMESTAMPTZ DEFAULT NOW(),
+  created_at      TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_reported_reviews_review_id ON reported_reviews(review_id);

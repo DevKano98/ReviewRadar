@@ -11,3 +11,11 @@ export const getRecentSearches = () =>
 
 export const getProductLibrary = (limit = 48) =>
   fetch(`${BASE}/product/library?limit=${limit}`).then((r) => r.json());
+
+export const submitReport = (reportData) =>
+  fetch(`${BASE}/reports`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(reportData),
+  }).then((r) => r.json());
+

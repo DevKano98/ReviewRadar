@@ -279,6 +279,43 @@ def test_product_not_found():
 
 
 # ─────────────────────────────────────────────
+# 7b. REPORT MISCLASSIFICATION ENDPOINT
+# ─────────────────────────────────────────────
+def test_report_review():
+    section("7b. Report Misclassification Endpoint")
+
+    payload = {
+        "review_id": "00000000-0000-0000-0000-000000000001",
+        "original_text": "Sample review text reported by user for misclassification.",
+        "ml_prediction": True,
+        "user_correction": False
+    }
+
+    data = post("/reports", payload)
+    if data and data.get("status") == "success":
+        ok("POST /reports returned success status")
+    else:
+        fail("POST /reports failed", str(data))
+
+    data_api = post("/api/reports", payload)
+    if data_api and data_api.get("status") == "success":
+        ok("POST /api/reports returned success status")
+    else:
+        fail("POST /api/reports failed", str(data_api))
+
+    # Reject empty text
+    empty_payload = {
+        "original_text": "",
+        "ml_prediction": True,
+        "user_correction": False
+    }
+    data_empty = post("/reports", empty_payload, expected_status=400)
+    if data_empty is None:
+        ok("Empty report text correctly rejected with status 400")
+
+
+
+# ─────────────────────────────────────────────
 # 8. SSE STREAM (optional, slow)
 # ─────────────────────────────────────────────
 def test_sse_stream(url: str):
@@ -500,8 +537,10 @@ def main():
     test_cache_check()
     test_recent_searches()
     test_product_not_found()
+    test_report_review()
 
     if not args.skip_scrape:
+
         test_sse_stream(args.url)
     else:
         print(f"\n{YELLOW}Skipping SSE scrape test (--skip-scrape){RESET}")
